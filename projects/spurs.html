@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Spurs Match Predictor | Gabriel Rudowski</title>
+  <title>Football Match Predictor | Gabriel Rudowski</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -16,15 +16,91 @@
     <details class="dropdown">
       <summary>Projects</summary>
       <div class="dropdown-menu">
-        <a href="spurs.html">Spurs Match Predictor</a>
+        <a href="spurs.html">Football Match Predictor</a>
         <a href="recruitment-workspace.html">Recruitment Workspace (monday.com)</a>
       </div>
     </details>
   </nav>
 
   <header>
-    <h1>Spurs Match Predictor</h1>
+    <h1>Football Match Predictor</h1>
   </header>
+
+  <section id="summary">
+    <h2>Summary</h2>
+    <p>A machine learning system that estimates the chance of Tottenham Hotspur winning, drawing or losing a Premier League football match. I built every stage, from raw match data to a prediction API and a simple web app.</p>
+  </section>
+
+  <section id="aim">
+    <h2>The aim</h2>
+    <p>I built this to consolidate what I learned during my Kubrick training by taking a machine learning project from raw data to a working app. The goal was a simple working predictor, not a highly accurate one. Football results are hard to predict, especially draws, and this version uses past results alone.</p>
+  </section>
+
+  <section id="how-it-works">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Data:</strong> 16 seasons of Premier League results, filtered to 608 Tottenham matches.</li>
+      <li><strong>Features:</strong> recent form and head-to-head record, using only matches played before each fixture.</li>
+      <li><strong>Training:</strong> 15 experiments across logistic regression, random forest and XGBoost, tracked in MLflow.</li>
+      <li><strong>API:</strong> a FastAPI service that takes an opponent and date and returns win, draw and loss probabilities.</li>
+      <li><strong>Deployment:</strong> packaged with Docker and run on a local Kubernetes cluster. GitHub Actions checks that the API starts and the Docker image builds on every push to main.</li>
+      <li><strong>App:</strong> a Streamlit front end for choosing an opponent and date and seeing the prediction.</li>
+    </ol>
+  </section>
+
+  <section id="key-decisions">
+    <h2>Key decisions</h2>
+    <ul>
+      <li><strong>Judging all three outcomes:</strong> early models looked reasonable on accuracy, but never predicted a draw. I switched to macro F1, which weights wins, draws and losses equally.</li>
+      <li><strong>Choosing the simplest model:</strong> balanced logistic regression beat random forest and XGBoost.</li>
+      <li><strong>Fixing the source data:</strong> seven matches from the COVID-delayed 2019/20 season were dated a year early, which distorted the form and head-to-head features. I corrected them and reran the data pipeline.</li>
+    </ul>
+  </section>
+
+  <section id="results">
+    <h2>Results</h2>
+    <!-- The better score in each row is in bold -->
+    <table>
+      <tr>
+        <th>Measure</th>
+        <th>My model</th>
+        <th>Always predicting a win</th>
+      </tr>
+      <tr>
+        <td>Macro F1</td>
+        <td><strong>0.41</strong></td>
+        <td>0.22</td>
+      </tr>
+      <tr>
+        <td>Accuracy</td>
+        <td>44%</td>
+        <td><strong>49%</strong></td>
+      </tr>
+    </table>
+    <p>The model is much better at telling the three outcomes apart, but is right less often overall than simply predicting a Tottenham win every time.</p>
+  </section>
+
+  <section id="limitations">
+    <h2>Limitations</h2>
+    <ul>
+      <li>The scores above were recorded before I corrected the seven match dates, and the tests mixed older and newer matches. Performance on future matches is likely to be lower.</li>
+      <li>The model doesn't account for home advantage, injuries, line-ups or other factors that could affect the result.</li>
+      <li>The app only covers dates up to the last match in its data (24 May 2026), so it can't predict upcoming fixtures yet.</li>
+      <li>The front end is unfinished.</li>
+    </ul>
+  </section>
+
+  <section id="version-2">
+    <h2>Improvements for version 2</h2>
+    <ul>
+      <li>Use richer match data, beyond just past results</li>
+      <li>Build and test new features that could have more impact on predictions</li>
+      <li>Test on later seasons only, and compare both versions on the same matches</li>
+      <li>Complete the front end, including predictions for upcoming fixtures</li>
+    </ul>
+  </section>
+
+  <p><a href="https://github.com/gabrielrudowski/spurs-match-predictor">Code on GitHub</a></p>
 
 </body>
 </html>

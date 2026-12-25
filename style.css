@@ -28,3 +28,7 @@ nav a { margin-right: 16px; }
 .job { margin-bottom: 32px; }
 .job h3 { margin-bottom: 0; }
 .job-details { margin-top: 4px; color: #555; }
+
+/* Results tables: thin lines and some space around each cell */
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ddd; padding: 8px 16px; text-align: left; }
