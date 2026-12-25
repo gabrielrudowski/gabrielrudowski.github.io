@@ -9,6 +9,20 @@ iframe { max-width: 100%; }
 /* Navigation links at the top of every page */
 nav a { margin-right: 16px; }
 
+/* Projects dropdown: the list floats over the page when opened */
+.dropdown { display: inline-block; position: relative; }
+.dropdown summary { cursor: pointer; }
+.dropdown-menu { position: absolute; left: 0; z-index: 10; width: 310px;
+                 background: white; border: 1px solid #ddd; border-radius: 8px; }
+.dropdown-menu a { display: block; margin: 0; padding: 8px 16px; }
+
+/* On phones, line the list up with the left edge so it fits the screen */
+@media (max-width: 600px) {
+  nav { position: relative; }
+  .dropdown { position: static; }
+  .dropdown-menu { box-sizing: border-box; max-width: 100%; }
+}
+
 /* Timeline: a vertical line with one block per job */
 .timeline { border-left: 3px solid #ddd; padding-left: 24px; }
 .job { margin-bottom: 32px; }
