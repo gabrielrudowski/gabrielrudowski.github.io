@@ -5,3 +5,12 @@ section { margin-bottom: 48px; }
 .project { border: 1px solid #ddd; border-radius: 8px;
            padding: 16px; margin-bottom: 24px; }
 iframe { max-width: 100%; }
+
+/* Navigation links at the top of every page */
+nav a { margin-right: 16px; }
+
+/* Timeline: a vertical line with one block per job */
+.timeline { border-left: 3px solid #ddd; padding-left: 24px; }
+.job { margin-bottom: 32px; }
+.job h3 { margin-bottom: 0; }
+.job-details { margin-top: 4px; color: #555; }
